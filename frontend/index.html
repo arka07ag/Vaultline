@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaultline — Voice Wallet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- CSS split by component. Order matters a little (later files can override earlier
+     ones on shared classes), but each file only touches its own selectors. -->
+<link rel="stylesheet" href="css/01-variables.css">
+<link rel="stylesheet" href="css/02-header.css">
+<link rel="stylesheet" href="css/03-layout.css">
+<link rel="stylesheet" href="css/04-wallet-card.css">
+<link rel="stylesheet" href="css/05-voice-card.css">
+<link rel="stylesheet" href="css/06-orb.css">
+<link rel="stylesheet" href="css/07-transcript.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HEADER ============ -->
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div>
+        <h1>Vaultline</h1>
+        <span>VOICE-FIRST WALLET</span>
+      </div>
+    </div>
+    <div class="env-note" id="browserNote">Checking voice support…</div>
+  </header>
+
+  <div id="unsupportedBanner" class="unsupported" style="display:none;">
+    This browser doesn't expose the Web Speech API, so live voice recognition is unavailable here. Use the text field under the orb to try the same flow by typing — the AI parsing, confirmation, and simulated authentication steps work identically. For live voice, open this page in Chrome or Edge on desktop.
+  </div>
+
+  <div class="grid">
+
+    <!-- ============ WALLET CARD (left) ============ -->
+    <div class="card">
+      <div class="balance-label">Available balance</div>
+      <div class="balance-amt" id="balanceAmt">₹0.00</div>
+      <div class="balance-sub" id="acctSub">Vaultline Wallet · A/C •• 4471</div>
+
+      <div class="divider"></div>
+      <div class="section-title">Quick contacts &amp; billers</div>
+      <div class="contacts" id="contactsList"></div>
+
+      <div class="divider"></div>
+      <div class="section-title">Recent activity</div>
+      <div class="ledger-mini" id="ledgerMini"></div>
+
+      <button class="reset-btn" id="resetBtn">Reset demo (re-run setup)</button>
+    </div>
+
+    <!-- ============ VOICE ASSISTANT CARD (right) ============ -->
+    <div class="card voice-card">
+      <div class="status-line" id="statusLine">Nova · Voice Assistant</div>
+      <div class="status-headline" id="statusHeadline">Tap the orb to begin.</div>
+
+      <!-- Orb -->
+      <div class="orb-zone" id="orbZone">
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+        <div class="orb-core" id="orbCore">
+          <svg viewBox="0 0 24 24" fill="none" id="orbIcon">
+            <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" stroke="#0B1826" stroke-width="1.6"/>
+            <path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="#0B1826" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="bars" id="bars"></div>
+      </div>
+
+      <button class="mic-btn" id="micBtn">🎙 Speak to Nova</button>
+
+      <!-- Text fallback (works even without mic / speech recognition) -->
+      <div class="fallback">
+        <input type="text" id="textInput" placeholder="Or type what you'd say…">
+        <button id="textSend">Send</button>
+      </div>
+      <div class="hint" id="hintText">Try: "What's my balance?" or "Send 500 to Priya."</div>
+
+      <!-- Transcript -->
+      <div class="transcript" id="transcript"></div>
+
+      <div class="disclaimer">
+        Demo simulation only. Voice biometric matching here compares a simplified audio-energy fingerprint captured via your mic and is <strong>not</strong> production-grade security — a real system would need a trained speaker-verification model on a server. No audio or account data leaves your browser; nothing is actually transferred.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- JS split by component, loaded as plain (non-module) scripts so they share one
+     scope — 01-state.js must load first since every other file reads its variables.
+     After that, order mostly just needs to put things before whatever calls them. -->
+<script src="js/00-api.js"></script>
+<script src="js/01-state.js"></script>
+<script src="js/02-speech-synthesis.js"></script>
+<script src="js/03-speech-recognition.js"></script>
+<script src="js/04-audio-fingerprint.js"></script>
+<script src="js/05-capture.js"></script>
+<script src="js/06-parsing.js"></script>
+<script src="js/07-intent.js"></script>
+<script src="js/08-setup-wizard.js"></script>
+<script src="js/09-command-flow.js"></script>
+<script src="js/10-init.js"></script>
+</body>
+</html>

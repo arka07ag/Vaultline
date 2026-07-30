@@ -1,0 +1,40 @@
+/* The voice orb: rings, states (listening/processing/success/fail), bars */
+
+  /* Orb */
+  .orb-zone{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+  .ring{position:absolute;border-radius:50%;border:1px solid var(--line);}
+  .ring1{width:220px;height:220px;}
+  .ring2{width:172px;height:172px;}
+  .ring3{width:130px;height:130px;}
+  .orb-core{
+    width:96px;height:96px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #d9b989, var(--vault-gold) 55%, #7c6339 100%);
+    box-shadow:0 0 0 rgba(79,209,165,0);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:box-shadow .25s ease, transform .2s ease;
+    z-index:2;
+  }
+  .orb-core svg{width:34px;height:34px;}
+  .orb-core:active{transform:scale(0.97);}
+  .orb-zone.listening .orb-core{
+    background:radial-gradient(circle at 35% 30%, #8ff0cf, var(--signal-mint) 55%, #2c8264 100%);
+    box-shadow:0 0 0 8px rgba(79,209,165,0.10), 0 0 40px rgba(79,209,165,0.35);
+    animation:pulse 1.4s ease-in-out infinite;
+  }
+  .orb-zone.processing .orb-core{
+    background:radial-gradient(circle at 35% 30%, #d9b989, var(--vault-gold) 55%, #7c6339 100%);
+    animation:spin 1.1s linear infinite;
+  }
+  .orb-zone.fail .orb-core{
+    background:radial-gradient(circle at 35% 30%, #f0a99f, var(--alert-coral) 55%, #8a382f 100%);
+    box-shadow:0 0 40px rgba(232,116,106,0.35);
+  }
+  .orb-zone.success .orb-core{
+    background:radial-gradient(circle at 35% 30%, #8ff0cf, var(--signal-mint) 55%, #2c8264 100%);
+    box-shadow:0 0 40px rgba(79,209,165,0.35);
+  }
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+  .bars{position:absolute;bottom:-2px;display:flex;gap:3px;align-items:flex-end;height:26px;z-index:3;}
+  .bars span{width:3px;background:var(--warm-white);opacity:0.85;border-radius:2px;height:4px;transition:height .08s ease;}

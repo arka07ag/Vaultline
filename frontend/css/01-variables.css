@@ -1,0 +1,31 @@
+/* Design tokens (colors, fonts) + base resets */
+
+:root{
+    --ink-navy:#0B1826;
+    --deep-slate:#132842;
+    --surface-2:#1C3455;
+    --surface-3:#264268;
+    --vault-gold:#C9A46A;
+    --vault-gold-dim:#9C8156;
+    --signal-mint:#4FD1A5;
+    --alert-coral:#E8746A;
+    --warm-white:#F5F1E8;
+    --muted:#8FA3BF;
+    --line:rgba(245,241,232,0.09);
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(201,164,106,0.10), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 100% 10%, rgba(79,209,165,0.06), transparent 55%),
+      var(--ink-navy);
+    color:var(--warm-white);
+    font-family:var(--font-body);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 22px 60px;}

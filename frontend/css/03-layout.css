@@ -1,0 +1,7 @@
+/* Page grid + shared card surface */
+
+  /* Layout */
+  .grid{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start;}
+  @media (max-width:900px){.grid{grid-template-columns:1fr;}}
+
+  .card{background:linear-gradient(180deg,var(--deep-slate),var(--surface-2));border:1px solid var(--line);border-radius:16px;padding:22px;}
